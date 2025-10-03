@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Form nhân viên</title>
+    <style>
+        form { max-width: 500px; margin: 20px auto; padding: 20px; border: 1px solid #ddd; border-radius: 5px; }
+        label { display: block; margin-top: 10px; font-weight: bold; }
+        input, select { width: 100%; padding: 8px; margin-top: 5px; }
+        button { margin-top: 15px; padding: 8px 15px; border: none; border-radius: 4px; cursor: pointer; }
+        .btn-save { background: #4CAF50; color: white; }
+        .btn-cancel { background: #f44336; color: white; text-decoration: none; padding: 8px 15px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+<h1 th:text="${employee.idEmployee != null ? 'Update Employee' : 'Add New Employee'}"></h1>
+
+<form th:action="@{/employees/save}" th:object="${employee}" method="post" onsubmit="return validateForm()">
+    <input type="hidden" th:field="*{idEmployee}"/>
+
+    <label for="employeeCode">Employee Code</label>
+    <input type="text" id="employeeCode" th:field="*{employeeCode}" placeholder="Enter code" required minlength="3"/>
+
+    <label for="nameEmployee">Name</label>
+    <input type="text" id="nameEmployee" th:field="*{nameEmployee}" placeholder="Enter name" required minlength="3"/>
+
+    <label for="age">Age</label>
+    <input type="number" id="age" th:field="*{age}" placeholder="Enter age" required min="18" max="65"/>
+
+    <label for="salary">Salary</label>
+    <input type="number" id="salary" th:field="*{salary}" placeholder="Enter salary" required min="1000"/>
+
+    <label for="department">Department</label>
+    <select id="department" th:field="*{department}" required>
+        <option value="" disabled selected>-- Select Department --</option>
+        <option th:each="dep : ${departments}"
+                th:value="${dep.idDepartment}"
+                th:text="${dep.nameDepartment}">
+        </option>
+    </select>
+
+    <button type="submit" class="btn-save">Save</button>
+    <a th:href="@{/employees}" class="btn-cancel">Back</a>
+</form>
+
+<script>
+    function validateForm() {
+        const age = document.getElementById("age").value;
+        const salary = document.getElementById("salary").value;
+        if (age < 18 || age > 65) {
+            alert("⚠ Age must be between 18 and 65!");
+            return false;
+        }
+        if (salary < 1000) {
+            alert("⚠ Salary must be at least 1000!");
+            return false;
+        }
+        return true;
+    }
+</script>
+
+</body>
+</html>

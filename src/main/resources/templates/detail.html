@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Detail</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .card {
+            max-width: 600px;
+            margin: auto;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 0 8px rgba(0,0,0,0.1);
+        }
+        .card p { margin: 10px 0; font-size: 15px; }
+        .label { font-weight: bold; display: inline-block; width: 150px; }
+        .actions { margin-top: 20px; display: flex; gap: 10px; justify-content: center; }
+        .btn { padding: 6px 12px; border-radius: 5px; text-decoration: none; color: white; }
+        .btn-back { background: #2196F3; }
+        .btn-edit { background: #4CAF50; }
+        .btn-delete { background: #f44336; }
+    </style>
+</head>
+<body>
+<h1 style="text-align:center;">Employee Detail</h1>
+
+<div class="card">
+    <p><span class="label">Employee ID:</span> <span th:text="${employee.idEmployee}"></span></p>
+    <p><span class="label">Name:</span> <span th:text="${employee.nameEmployee}"></span></p>
+    <p><span class="label">Age:</span> <span th:text="${employee.age}"></span></p>
+    <p><span class="label">Salary:</span> <span th:text="${employee.salary}"></span></p>
+    <p><span class="label">Department:</span>
+        <span th:text="${employee.department != null ? employee.department.nameDepartment : 'N/A'}"></span>
+    </p>
+</div>
+
+<div class="actions">
+    <a th:href="@{'/employees/edit/' + ${employee.idEmployee}}" class="btn btn-edit">Edit</a>
+    <a th:href="@{/employees}" class="btn btn-back">Back</a>
+</div>
+</body>
+</html>
